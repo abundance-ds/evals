@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ ! -f "$here/harbor_dash/static/index.html" ]; then
+  (cd "$here" && npm ci --no-audit --no-fund && npm run build)
+fi
+PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m harbor_dash "$@"

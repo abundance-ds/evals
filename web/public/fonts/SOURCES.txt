@@ -1,0 +1,5 @@
+Self-hosted Google Fonts, downloaded 10 September 2026.
+Instrument Sans v4 (variable 400–700), DM Mono v16 (400).
+Latin and Latin Extended WOFF2 subsets.
+https://fonts.googleapis.com/css2?family=DM+Mono&family=Instrument+Sans:wght@400..700&display=swap
+The accompanying OFL license files apply.

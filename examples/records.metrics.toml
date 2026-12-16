@@ -1,0 +1,35 @@
+# Matches the records dataset created by tests/sample_jobs.py.
+source = "Synthetic records demo · tests/sample_jobs.py"
+
+[[metrics]]
+key = "reward"
+title = "Record quality"
+short = "Quality"
+section = "Scores"
+description = "The demo simulates how well a system transformed a set of records."
+scoring = "Scores range from 0 to 1. The generator varies quality by system, task and attempt. A timeout sets the reward to zero."
+
+[[metrics]]
+key = "net points"
+title = "Points above or below the midpoint"
+short = "Net points"
+section = "Scores"
+description = "How far is the simulated quality above or below 0.5?"
+scoring = "Multiply the original simulated quality by 14 and subtract 7. A quality of 0.5 gives zero points."
+
+[[metrics]]
+key = "schema_match"
+title = "Schema match"
+section = "Scores"
+description = "The generator simulates a check of the output format."
+scoring = "A quality above 0.55 scores 1. Other values score 0. The generator omits this check on some trials."
+
+[[metrics]]
+key = "check:round-trip"
+short = "Round trip"
+title = "Round-trip check"
+section = "Assertions"
+description = "This simulated assertion represents a record surviving a conversion and its inverse."
+criteria = ["Convert the original record to the target format.", "Convert it back and compare the fields with the original."]
+tiers = { Fail = "Simulated quality is 0.6 or less.", Pass = "Simulated quality is above 0.6." }
+scoring = "The generator records a pass for quality above 0.6. It supplies this assertion on a subset of original trials."
